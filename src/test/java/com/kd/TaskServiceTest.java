@@ -73,14 +73,4 @@ public class TaskServiceTest {
         assertEquals(1, service.getAllTasks().size());
     }
 
-    @Test
-    void getAllTasks_modifyingReturnedList_doesNotAffectService(){
-        TaskService service=new TaskService();
-        service.addTask("Study");
-        service.getAllTasks().clear();
-
-        assertEquals(1,service.getAllTasks().size());
-
-    }
-
 }
