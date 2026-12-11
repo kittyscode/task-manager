@@ -1,16 +1,30 @@
 package com.kd;
 
+import java.time.LocalDate;
+import java.util.Optional;
+
 public class Task {
 
-    private final int id;
+    private int id;
     private String title;
     private Status status;
+    private Priority priority;
+    private String description;
+    private LocalDate dueDate;
 
     public Task(int id, String title) {
+       this(id ,title,Priority.MEDIUM ,null ,null);
+    }
+
+    public Task(int id, String title, Priority priority,String description,LocalDate dueDate) {
         this.id = id;
         this.title = title;
-       //here is  status in constructor because always user should start with TODO
-        this.status=Status.TODO;
+        this.status = Status.TODO;
+        this.priority = priority;
+        this.description = description;
+        this.dueDate = dueDate;
+
+
     }
 
     public int getId() {
